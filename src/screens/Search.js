@@ -1,10 +1,31 @@
 import { useState } from 'react';
-import { View, TextInput, ScrollView } from 'react-native';
+import { View, TextInput, FlatList, ActivityIndicator } from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import MiniCard from '../components/MiniCard';
+import { useSelector, useDispatch } from 'react-redux';
 
-function SearchScreen() {
+// https://youtube.googleapis.com/youtube/v3/search?part=snippet&maxResults=10&q=songs&type=video&key=AIzaSyBsmP5rWQdXNtjzjUAW1UQfAYRzTSLNzuQ
+
+function SearchScreen({ navigation }) {
   const [value, setValue] = useState('');
+  // const [miniCardData, setMiniCardDta] = useState([]);
+  const dispatch = useDispatch();
+  const miniCardData = useSelector(state => {
+    return state;
+  });
+  const [loading, setLoading] = useState(false);
+  const fetchData = () => {
+    setLoading(true);
+    fetch(
+      `https://youtube.googleapis.com/youtube/v3/search?part=snippet&maxResults=10&q=${value}&type=video&key=AIzaSyBsmP5rWQdXNtjzjUAW1UQfAYRzTSLNzuQ`,
+    )
+      .then(res => res.json())
+      .then(data => {
+        setLoading(false);
+        dispatch({ type: 'add', payload: data.items });
+        // setMiniCardDta(data.items);
+      });
+  };
   return (
     <View>
       <View
@@ -16,7 +37,12 @@ function SearchScreen() {
           backgroundColor: 'white',
         }}
       >
-        <Ionicons name="arrow-back" size={32} color="black" />
+        <Ionicons
+          name="arrow-back"
+          size={32}
+          color="black"
+          onPress={() => navigation.goBack()}
+        />
         <TextInput
           value={value}
           onChangeText={text => setValue(text)}
@@ -26,25 +52,30 @@ function SearchScreen() {
             backgroundColor: '#e6e6e6',
           }}
         />
-        <Ionicons name="send" size={32} color="black" />
+        <Ionicons
+          name="send"
+          size={32}
+          color="black"
+          onPress={() => fetchData()}
+        />
       </View>
-      <ScrollView>
-        <MiniCard />
-        <MiniCard />
-        <MiniCard />
-        <MiniCard />
-        <MiniCard />
-        <MiniCard />
-        <MiniCard />
-        <MiniCard />
-        <MiniCard />
-        <MiniCard />
-        <MiniCard />
-        <MiniCard />
-        <MiniCard />
-        <MiniCard />
-        <MiniCard />
-      </ScrollView>
+      {loading ? (
+        <ActivityIndicator style={{ marginTop: 50 }} size="large" color="red" />
+      ) : (
+        <FlatList
+          data={miniCardData}
+          renderItem={({ item }) => {
+            return (
+              <MiniCard
+                videoId={item.id.videoId}
+                title={item.snippet.title}
+                channel={item.snippet.channelTitle}
+              />
+            );
+          }}
+          keyExtractor={item => item.id.videoId}
+        />
+      )}
     </View>
   );
 }

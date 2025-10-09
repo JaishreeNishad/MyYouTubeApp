@@ -4,8 +4,9 @@ import Entypo from 'react-native-vector-icons/Entypo';
 import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
 import Feather from 'react-native-vector-icons/Feather';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
-
+import { useNavigation } from '@react-navigation/native';
 const Header = () => {
+  const navigation = useNavigation();
   return (
     <View
       style={{
@@ -23,7 +24,12 @@ const Header = () => {
       </View>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: '4' }}>
         <FontAwesome5 name="video" size={22} color="black" />
-        <Feather name="search" size={22} color="black" />
+        <Feather
+          name="search"
+          size={22}
+          color="black"
+          onPress={() => navigation.navigate('search')}
+        />
         <MaterialIcons name="account-circle" size={22} color="black" />
       </View>
     </View>

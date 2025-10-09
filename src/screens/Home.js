@@ -1,18 +1,27 @@
-import { View, ScrollView } from 'react-native';
+import { View, ScrollView, FlatList } from 'react-native';
 import Header from '../components/Header';
 import Card from '../components/Card';
-function HomeScreen() {
+import { useSelector } from 'react-redux';
+function HomeScreen({ navigation }) {
+  const cardData = useSelector(state => {
+    return state;
+  });
   return (
     <View style={{ flex: 1 }}>
       <Header />
-      <ScrollView>
-        <Card />
-        <Card />
-        <Card />
-        <Card />
-        <Card />
-        <Card />
-      </ScrollView>
+      <FlatList
+        data={cardData}
+        renderItem={({ item }) => {
+          return (
+            <Card
+              videoId={item.id.videoId}
+              title={item.snippet.title}
+              channel={item.snippet.channelTitle}
+            />
+          );
+        }}
+        keyExtractor={item => item.id.videoId}
+      />
     </View>
   );
 }

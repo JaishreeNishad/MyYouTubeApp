@@ -5,12 +5,12 @@ import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
 import Feather from 'react-native-vector-icons/Feather';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 
-const MiniCard = () => {
+const MiniCard = props => {
   return (
     <View style={{ flexDirection: 'row', margin: 10, marginBottom: 0 }}>
       <Image
         source={{
-          uri: 'https://plus.unsplash.com/premium_photo-1673697240011-76f7f9220300?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+          uri: `https://i.ytimg.com/vi/${props.videoId}/maxresdefault.jpg`,
         }}
         style={{ width: '45%', height: 100 }}
       />
@@ -20,10 +20,9 @@ const MiniCard = () => {
           ellipsizeMode="tail"
           numberOfLines={3}
         >
-          this is amazzing course dshj schjhz chjszc sc zcbz zh bs gsx x xhscgb
-          ssgcgc b ss bs basbc szjxb
+          {props.title}
         </Text>
-        <Text style={{ fontSize: 10 }}>coders</Text>
+        <Text style={{ fontSize: 10 }}>{props.channel}</Text>
       </View>
     </View>
   );

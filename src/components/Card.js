@@ -5,12 +5,12 @@ import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
 import Feather from 'react-native-vector-icons/Feather';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 
-const Card = () => {
+const Card = props => {
   return (
     <View style={{ marginBottom: 20 }}>
       <Image
         source={{
-          uri: 'https://plus.unsplash.com/premium_photo-1673697240011-76f7f9220300?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+          uri: `https://i.ytimg.com/vi/${props.videoId}/maxresdefault.jpg`,
         }}
         style={{ width: '100%', height: 200 }}
       />
@@ -24,10 +24,9 @@ const Card = () => {
             ellipsizeMode="tail"
             numberOfLines={2}
           >
-            this is amazing course dsyd cyscg scysgcsycs csc scxcs csc scgsvvbh
-            wghdgs yuxc xcyuxc xycgx cxhc
+            {props.title}
           </Text>
-          <Text>this is amazing course</Text>
+          <Text>{props.channel}</Text>
         </View>
       </View>
     </View>
