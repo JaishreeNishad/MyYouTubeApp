@@ -5,10 +5,15 @@ import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
 import Feather from 'react-native-vector-icons/Feather';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import { useNavigation, useTheme } from '@react-navigation/native';
+import { useDispatch, useSelector } from 'react-redux';
 const Header = () => {
+  const dispatch = useDispatch();
   const navigation = useNavigation();
   const { colors } = useTheme();
   const mycolor = colors.iconColor;
+  const currentTheme = useSelector(state => {
+    return state.myDarkMode;
+  });
   return (
     <View
       style={{
@@ -32,7 +37,14 @@ const Header = () => {
           color={mycolor}
           onPress={() => navigation.navigate('search')}
         />
-        <MaterialIcons name="account-circle" size={22} color={mycolor} />
+        <MaterialIcons
+          name="account-circle"
+          size={22}
+          color={mycolor}
+          onPress={() =>
+            dispatch({ type: 'change_theme', payload: !currentTheme })
+          }
+        />
       </View>
     </View>
   );

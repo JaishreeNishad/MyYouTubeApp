@@ -14,9 +14,10 @@ import Search from './src/screens/Search';
 import VideoPlayer from './src/screens/VideoPlayer';
 import Explore from './src/screens/Explore';
 import Suscribe from './src/screens/Suscribe';
-import { Provider } from 'react-redux';
-import { createStore } from 'redux';
+import { Provider, useSelector } from 'react-redux';
+import { createStore, combineReducers } from 'redux';
 import { reducer } from './src/reducers/reducer';
+import { themeReducer } from './src/reducers/themeReducer';
 
 const customDarkTheme = {
   ...DarkTheme,
@@ -36,8 +37,11 @@ const customDefaultTheme = {
     tabIcon: 'red',
   },
 };
-
-const store = createStore(reducer);
+const rooReducer = combineReducers({
+  cardData: reducer,
+  myDarkMode: themeReducer,
+});
+const store = createStore(rooReducer);
 
 const Stack = createNativeStackNavigator();
 const Tabs = createBottomTabNavigator();
@@ -72,12 +76,23 @@ const RootHome = () => {
     </Tabs.Navigator>
   );
 };
-
-// App Stack
-const App = () => {
+export default () => {
   return (
     <Provider store={store}>
-      <NavigationContainer theme={customDefaultTheme}>
+      <Navigation />
+    </Provider>
+  );
+};
+// App Stack
+export function Navigation() {
+  let currentTheme = useSelector(state => {
+    return state.myDarkMode;
+  });
+  return (
+    <Provider store={store}>
+      <NavigationContainer
+        theme={currentTheme ? customDarkTheme : customDefaultTheme}
+      >
         <Stack.Navigator
           screenOptions={{
             headerShown: false, // 👈 Hides header on all stack screens
@@ -90,6 +105,4 @@ const App = () => {
       </NavigationContainer>
     </Provider>
   );
-};
-
-export default App;
+}
