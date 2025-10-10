@@ -1,5 +1,10 @@
 import React from 'react';
-import { NavigationContainer } from '@react-navigation/native';
+import {
+  NavigationContainer,
+  DefaultTheme,
+  DarkTheme,
+  useTheme,
+} from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
@@ -13,6 +18,25 @@ import { Provider } from 'react-redux';
 import { createStore } from 'redux';
 import { reducer } from './src/reducers/reducer';
 
+const customDarkTheme = {
+  ...DarkTheme,
+  colors: {
+    ...DarkTheme.colors,
+    headerColor: '#404040',
+    iconColor: 'white',
+    tabIcon: 'white',
+  },
+};
+const customDefaultTheme = {
+  ...DefaultTheme,
+  colors: {
+    ...DefaultTheme.colors,
+    headerColor: 'white',
+    iconColor: 'black',
+    tabIcon: 'red',
+  },
+};
+
 const store = createStore(reducer);
 
 const Stack = createNativeStackNavigator();
@@ -20,11 +44,12 @@ const Tabs = createBottomTabNavigator();
 
 // Root Tabs
 const RootHome = () => {
+  const { colors } = useTheme();
   return (
     <Tabs.Navigator
       screenOptions={({ route }) => ({
         headerShown: false, // 👈 Hides header on all tab screens
-        tabBarActiveTintColor: 'blue', // 👈 Updated style
+        tabBarActiveTintColor: colors.tabIcon, // 👈 Updated style
         tabBarInactiveTintColor: 'gray',
         tabBarIcon: ({ color }) => {
           let iconName;
@@ -52,7 +77,7 @@ const RootHome = () => {
 const App = () => {
   return (
     <Provider store={store}>
-      <NavigationContainer>
+      <NavigationContainer theme={customDefaultTheme}>
         <Stack.Navigator
           screenOptions={{
             headerShown: false, // 👈 Hides header on all stack screens

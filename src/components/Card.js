@@ -4,10 +4,12 @@ import Entypo from 'react-native-vector-icons/Entypo';
 import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
 import Feather from 'react-native-vector-icons/Feather';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
-import { useNavigation } from '@react-navigation/native';
+import { useNavigation, useTheme } from '@react-navigation/native';
 
 const Card = props => {
   const navigation = useNavigation();
+  const { colors } = useTheme();
+  const textColor = colors.iconColor;
   return (
     <TouchableOpacity
       onPress={() =>
@@ -33,13 +35,20 @@ const Card = props => {
               style={{
                 fontSize: 20,
                 width: Dimensions.get('screen').width - 50,
+                color: textColor,
               }}
               ellipsizeMode="tail"
               numberOfLines={2}
             >
               {props.title}
             </Text>
-            <Text>{props.channel}</Text>
+            <Text
+              style={{
+                color: textColor,
+              }}
+            >
+              {props.channel}
+            </Text>
           </View>
         </View>
       </View>

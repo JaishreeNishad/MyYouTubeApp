@@ -4,10 +4,12 @@ import Entypo from 'react-native-vector-icons/Entypo';
 import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
 import Feather from 'react-native-vector-icons/Feather';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
-import { useNavigation } from '@react-navigation/native';
+import { useNavigation, useTheme } from '@react-navigation/native';
 
 const MiniCard = props => {
   const navigation = useNavigation();
+  const { colors } = useTheme();
+  const textColor = colors.iconColor;
   return (
     <TouchableOpacity
       onPress={() =>
@@ -26,13 +28,19 @@ const MiniCard = props => {
         />
         <View style={{ paddingLeft: 7 }}>
           <Text
-            style={{ fontSize: 18, width: Dimensions.get('screen').width / 2 }}
+            style={{
+              fontSize: 18,
+              width: Dimensions.get('screen').width / 2,
+              color: textColor,
+            }}
             ellipsizeMode="tail"
             numberOfLines={3}
           >
             {props.title}
           </Text>
-          <Text style={{ fontSize: 10 }}>{props.channel}</Text>
+          <Text style={{ fontSize: 10, color: textColor }}>
+            {props.channel}
+          </Text>
         </View>
       </View>
     </TouchableOpacity>

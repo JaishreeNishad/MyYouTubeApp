@@ -3,10 +3,13 @@ import { View, TextInput, FlatList, ActivityIndicator } from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import MiniCard from '../components/MiniCard';
 import { useSelector, useDispatch } from 'react-redux';
+import { useTheme } from '@react-navigation/native';
 
 // https://youtube.googleapis.com/youtube/v3/search?part=snippet&maxResults=10&q=songs&type=video&key=AIzaSyBsmP5rWQdXNtjzjUAW1UQfAYRzTSLNzuQ
 
 function SearchScreen({ navigation }) {
+  const { colors } = useTheme();
+  const mycolor = colors.iconColor;
   const [value, setValue] = useState('');
   // const [miniCardData, setMiniCardDta] = useState([]);
   const dispatch = useDispatch();
@@ -34,7 +37,7 @@ function SearchScreen({ navigation }) {
           flexDirection: 'row',
           gap: 5,
           elevation: 10,
-          backgroundColor: 'white',
+          backgroundColor: colors.headerColor,
         }}
       >
         <Ionicons
@@ -42,6 +45,7 @@ function SearchScreen({ navigation }) {
           size={32}
           color="black"
           onPress={() => navigation.goBack()}
+          style={{ color: mycolor }}
         />
         <TextInput
           value={value}
@@ -53,6 +57,7 @@ function SearchScreen({ navigation }) {
           }}
         />
         <Ionicons
+          style={{ color: mycolor }}
           name="send"
           size={32}
           color="black"
